@@ -9,7 +9,7 @@ body {
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background-color: #070b12;
   /* Subtle dark tactical radar/grid pattern */
-  background-image: 
+  background-image:
     linear-gradient(rgba(16, 185, 129, 0.04) 1px, transparent 1px),
     linear-gradient(90deg, rgba(16, 185, 129, 0.04) 1px, transparent 1px);
   background-size: 32px 32px;
@@ -91,6 +91,16 @@ main {
   padding: 42px 24px 64px;
 }
 
+.page-intro {
+  margin-bottom: 28px;
+}
+
+.page-intro h2 {
+  font-size: 1.85rem;
+  color: #f8fafc;
+  margin-bottom: 8px;
+}
+
 /* ===== Split Hero Section ===== */
 .hero {
   background-color: #0d131f;
@@ -135,7 +145,7 @@ main {
 }
 
 /* If you have the "Rookie Coder" subtitle inside .hero-right */
-.hero-right span, 
+.hero-right span,
 .hero-right h2 + p {
   color: #f8fafc;
   font-size: 1.15rem;
@@ -181,7 +191,7 @@ main {
   font-size: 0.82rem;
   font-weight: 700;
   color: #10b981;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 /* ===== Cards Grid ===== */
@@ -189,6 +199,10 @@ main {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
+}
+
+.card-grid.two-col {
+  grid-template-columns: repeat(2, 1fr);
 }
 
 .card {
@@ -209,6 +223,19 @@ main {
   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
 }
 
+/* Outer wrapper on resume.html so nested .card items don't double-border */
+.card.full-card {
+  background-color: rgba(13, 19, 31, 0.72);
+  border-top: 1px solid #182337;
+  justify-content: flex-start;
+}
+
+.card.full-card:hover {
+  transform: none;
+  border-top-color: #182337;
+  box-shadow: none;
+}
+
 .card h3 {
   font-size: 1.1rem;
   color: #f8fafc;
@@ -221,6 +248,7 @@ main {
   color: #94a3b8;
   margin-bottom: 16px;
 }
+
 .card ul {
   padding-left: 18px;
   color: #94a3b8;
@@ -231,6 +259,7 @@ main {
 .card ul li {
   margin-bottom: 6px;
 }
+
 /* Pill Badges for Technology Tags */
 .card-tags {
   display: flex;
@@ -262,6 +291,15 @@ footer {
   letter-spacing: 0.02em;
 }
 
+footer a {
+  color: #94a3b8;
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: #10b981;
+}
+
 /* ===== Responsive Stacking ===== */
 .hero > *,
 .card-grid > * {
@@ -281,7 +319,8 @@ footer {
     text-align: center;
   }
 
-  .card-grid {
+  .card-grid,
+  .card-grid.two-col {
     grid-template-columns: 1fr;
   }
 
