@@ -1,89 +1,154 @@
-/* Reset & Base */
-* {
+/* ===== Base & Reset ===== */
+*, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  color: #333333;
-  background-color: #f8f8f8;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #070b12;
+  /* Subtle dark tactical radar/grid pattern */
+  background-image: 
+    linear-gradient(rgba(16, 185, 129, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 185, 129, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: #94a3b8;
   line-height: 1.6;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
 }
 
-main {
-  flex: 1;
-}
-
-/* Dark Minimalist Header */
+/* ===== Header & Navigation ===== */
 header {
-  background-color: #111111;
-  color: #ffffff;
-  padding: 1.25rem 2rem;
+  background-color: rgba(10, 14, 23, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #131d2e;
+  padding: 16px 6%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
 header h1 {
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 700;
-  letter-spacing: 0.5px;
+  color: #f8fafc;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  letter-spacing: 0.02em;
+}
+
+/* Pulsing avionics green status dot */
+header h1::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #10b981;
+  box-shadow: 0 0 10px #10b981, 0 0 2px #059669;
+  animation: radar-pulse 2s infinite ease-in-out;
+}
+
+@keyframes radar-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
 }
 
 nav ul {
   list-style: none;
   display: flex;
-  gap: 2rem;
+  gap: 24px;
 }
 
 nav a {
-  color: #aaaaaa;
   text-decoration: none;
-  font-size: 0.95rem;
-  transition: color 0.2s ease;
+  color: #94a3b8;
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
 
 nav a:hover,
 nav a.active {
-  color: #ffffff;
+  color: #10b981;
+  border-bottom-color: #10b981;
 }
 
-/* Split-Screen Hero (index.html) */
-}
-
-.hero-side {
+/* ===== Main Layout ===== */
+main {
   flex: 1;
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 42px 24px 64px;
+}
+
+/* ===== Split Hero Section ===== */
+.hero {
+  background-color: #0d131f;
+  border: 1px solid #182337;
+  border-radius: 14px;
+  padding: 44px 38px;
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(280px, 450px) minmax(180px, 1fr);
+  align-items: center;
+  gap: 34px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+  margin-bottom: 52px;
+}
+
+.hero-side h2 {
+  line-height: 1.25;
+  margin-bottom: 12px;
 }
 
 .hero-left {
   text-align: right;
 }
 
+.hero-left h2 {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: #f8fafc;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
 .hero-right {
   text-align: left;
 }
 
-.hero-side h2 {
-  font-size: 2.6rem;
-  font-weight: 800;
-  color: #111111;
-  margin-bottom: 0.5rem;
+.hero-right h2 {
+  font-family: "Fira Code", "JetBrains Mono", "Courier New", monospace;
+  color: #10b981;
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* If you have the "Rookie Coder" subtitle inside .hero-right */
+.hero-right span, 
+.hero-right h2 + p {
+  color: #f8fafc;
+  font-size: 1.15rem;
+  font-weight: 600;
+  display: block;
+  margin-top: -6px;
+  margin-bottom: 12px;
 }
 
 .hero-side p {
-  color: #555555;
-  font-size: 1.05rem;
-}
-
-.hero-center {
-  flex-shrink: 0;
+  color: #94a3b8;
+  font-size: 0.94rem;
+  line-height: 1.5;
 }
 
 .hero-center {
@@ -92,195 +157,114 @@ nav a.active {
   align-items: center;
 }
 
-.hero {
-  display: grid;
-  grid-template-columns: minmax(180px, 1fr) minmax(300px, 460px) minmax(180px, 1fr);
-  align-items: center;
-  gap: 28px;
-}
-
 .portrait-img {
   width: 100%;
-  max-width: 460px;
+  max-width: 440px;
   height: auto;
-  border-radius: 6px;
+  border-radius: 8px;
+  border: 1px solid rgba(16, 185, 129, 0.25);
   display: block;
   margin: 0 auto;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
+  transition: transform 0.25s ease, border-color 0.25s ease;
 }
 
-/* Sub-page Header Banner */
-.page-intro {
-  background-color: #ffffff;
-  border-bottom: 1px solid #eaeaea;
-  text-align: center;
-  padding: 3.5rem 2rem;
+.portrait-img:hover {
+  transform: scale(1.015);
+  border-color: #10b981;
 }
 
-.page-intro h2 {
-  font-size: 2.2rem;
-  font-weight: 800;
-  color: #111111;
-  margin-bottom: 0.5rem;
-}
-
-.page-intro p {
-  max-width: 640px;
-  margin: 0 auto;
-  color: #555555;
-}
-
-/* Content Containers & Cards */
-.container {
-  max-width: 1100px;
-  margin: 3.5rem auto;
-  padding: 0 2rem;
-}
-
+/* ===== Section Header ===== */
 .section-label {
-  font-size: 1rem;
   text-transform: uppercase;
-  letter-spacing: 2px;
-  color: #777777;
-  text-align: center;
-  margin-bottom: 2rem;
+  letter-spacing: 0.12em;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #10b981;
+  margin-bottom: 24px;
 }
 
+/* ===== Cards Grid ===== */
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
 }
 
 .card {
-  background-color: #ffffff;
-  padding: 2rem;
-  border-radius: 6px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background-color: #0d131f;
+  border: 1px solid #182337;
+  border-top: 3px solid rgba(16, 185, 129, 0.4);
+  border-radius: 10px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease, border-top-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  border-top-color: #10b981;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
 }
 
 .card h3 {
-  font-size: 1.2rem;
-  color: #111111;
-  margin-bottom: 0.75rem;
-}
-
-.card ul {
-  padding-left: 1.25rem;
-  margin-top: 0.75rem;
-  color: #555555;
-}
-
-.card li {
-  margin-bottom: 0.35rem;
-}
-
-/* Tables */
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 0.5rem;
-}
-
-th, td {
-  text-align: left;
-  padding: 0.85rem 1rem;
-  border-bottom: 1px solid #eaeaea;
-}
-
-th {
-  color: #111111;
-  font-weight: 700;
-  background-color: #fafafa;
-}
-
-/* Contact Form */
-.form-card {
-  max-width: 600px;
-  margin: 0 auto;
-}
-
-.form-group {
-  margin-bottom: 1.25rem;
-}
-
-label {
-  display: block;
+  font-size: 1.1rem;
+  color: #f8fafc;
+  margin-bottom: 10px;
   font-weight: 600;
-  margin-bottom: 0.4rem;
-  color: #222222;
 }
 
-input,
-select,
-textarea {
-  width: 100%;
-  padding: 0.75rem;
-  border: 1px solid #cccccc;
-  border-radius: 4px;
-  font-family: inherit;
-  font-size: 1rem;
-}
-
-input:focus,
-select:focus,
-textarea:focus {
-  outline: none;
-  border-color: #111111;
-}
-
-.btn {
-  background-color: #111111;
-  color: #ffffff;
-  border: none;
-  padding: 0.85rem 1.75rem;
-  font-size: 1rem;
-  font-weight: 600;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-
-.btn:hover {
-  background-color: #333333;
-}
-
-/* Footer */
-footer {
-  background-color: #f0f0f0;
-  color: #666666;
-  text-align: center;
-  padding: 2rem;
+.card p {
   font-size: 0.9rem;
-  border-top: 1px solid #e0e0e0;
+  color: #94a3b8;
+  margin-bottom: 16px;
 }
 
-footer a {
-  color: #333333;
-  text-decoration: none;
+/* Pill Badges for Technology Tags */
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
 }
 
-footer a:hover {
-  text-decoration: underline;
+.tag {
+  font-family: "Fira Code", monospace;
+  font-size: 0.72rem;
+  background-color: rgba(16, 185, 129, 0.08);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  padding: 2px 8px;
+  border-radius: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-  header {
-    flex-direction: column;
-    text-align: center;
-  }
+/* ===== Footer ===== */
+footer {
+  text-align: center;
+  padding: 20px 16px;
+  border-top: 1px solid #131d2e;
+  background-color: #0a0e17;
+  color: #475569;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+}
 
+/* ===== Responsive Stacking ===== */
+.hero > *,
+.card-grid > * {
+  min-width: 0;
+}
+
+@media (max-width: 860px) {
   .hero {
-    flex-direction: column;
+    grid-template-columns: 1fr;
     text-align: center;
-    padding: 3rem 1.5rem;
+    padding: 32px 20px;
+    gap: 24px;
   }
 
   .hero-left,
@@ -288,4 +272,13 @@ footer a:hover {
     text-align: center;
   }
 
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  header {
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px 16px;
+  }
 }
