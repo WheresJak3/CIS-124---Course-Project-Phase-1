@@ -290,13 +290,29 @@ footer a:hover {
     text-align: center;
   }
 
+*, *::before, *::after {
+  box-sizing: border-box;
+}
   .portrait-img {
-  width: 220px;
-  height: 220px;
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: 50%;
   display: block;
+  margin: 0 auto;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+  .hero > *,
+  .card-grid > * {
+  min-width: 0;
+}
+  @media (max-width: 768px) {
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
   }
+}
 
 }
