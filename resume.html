@@ -1,17 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Resume - Jake Phoeurng</title>
+  <title>Resume | Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header>
-    <h1>Resume - Jake Phoeurng</h1>
-    <nav aria-label="Primary navigation">
+    <h1>Resume | Portfolio</h1>
+    <nav aria-label="Primary">
       <ul>
         <li><a href="index.html">Home</a></li>
-        <li><a href="resume.html">Resume</a></li>
+        <li><a href="resume.html" class="active">Resume</a></li>
         <li><a href="projects.html">Projects</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
@@ -19,36 +20,61 @@
   </header>
 
   <main>
-    <section>
-      <h2>Education</h2>
-      <p><strong>Associate / Bachelor's in Information Technology or Computer Science</strong> — In Progress</p>
+    <section class="page-intro">
+      <h2>Background &amp; Qualifications</h2>
+      <p>Systems-focused technician and web development student experienced in diagnostics, automation, documentation, and structured problem-solving.</p>
     </section>
 
-    <section>
-      <h2>Technical Skills</h2>
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Category</th>
-            <th scope="col">Tools &amp; Technologies</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Markup &amp; Web</td>
-            <td>HTML5, semantic structure, accessibility basics</td>
-          </tr>
-          <tr>
-            <td>Workflow</td>
-            <td>Git, GitHub, W3C HTML validator, command line</td>
-          </tr>
-        </tbody>
-      </table>
+    <section class="container">
+      <div class="card full-card">
+        <h3>Experience</h3>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Role</th>
+              <th scope="col">Organization</th>
+              <th scope="col">Focus</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Avionics &amp; Flight Data Technician</td>
+              <td>Air National Guard / Federal Service</td>
+              <td>Diagnostics, data integrity, technical orders, mentoring</td>
+            </tr>
+            <tr>
+              <td>Web Development Student</td>
+              <td>GBCC</td>
+              <td>Semantic HTML5, CSS3, JavaScript, Git workflows</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card-grid" style="margin-top: 1.5rem;">
+        <article class="card">
+          <h3>Technical Skills</h3>
+          <ul>
+            <li>Fault isolation and root-cause analysis</li>
+            <li>HTML5 semantics and accessible markup</li>
+            <li>CSS Flexbox, Grid, and responsive design</li>
+            <li>Version control with Git &amp; GitHub</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Education</h3>
+          <ul>
+            <li>Mechanical Engineering Degree (in the works)</li>
+            <li>Fiber Optic Instructor</li>
+            <li>Military Avionics Technical Training</li>
+          </ul>
+        </article>
+      </div>
     </section>
   </main>
 
   <footer>
-    <p>&copy; 2026 Jake Phoeurng. <a href="contact.html">Get in touch</a>.</p>
+    <p><a href="index.html">Back to Home</a> &middot; &copy; 2026 Jake Phoeurng Course Project</p>
   </footer>
 </body>
 </html>
