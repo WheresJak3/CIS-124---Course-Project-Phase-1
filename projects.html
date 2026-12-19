@@ -1,39 +1,89 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Projects - Jake Phoeurng</title>
+  <title>Projects | Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header>
-    <h1>Projects - Jake Phoeurng</h1>
-    <nav aria-label="Primary navigation">
+    <h1>Projects | Portfolio</h1>
+    <nav aria-label="Primary">
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="resume.html">Resume</a></li>
-        <li><a href="projects.html">Projects</a></li>
+        <li><a href="projects.html" class="active">Projects</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
   </header>
 
   <main>
-    <section>
-      <h2>Featured Course &amp; Personal Work</h2>
-      <article>
-        <h3>Portfolio Site — Phase 1 (HTML5 Structure)</h3>
-        <p>Multi-page semantic HTML5 foundation organized in GitHub with validated markup across all four pages.</p>
-      </article>
-      <article>
-        <h3>Future Lab &amp; Capstone Builds</h3>
-        <p>Placeholder for upcoming styling, interactive features, and full-stack project write-ups.</p>
-      </article>
+    <section class="page-intro">
+      <h2>Selected Projects</h2>
+      <p>A collection of web development coursework, automation scripts, and technical documentation builds.</p>
+    </section>
+
+    <section class="container">
+      <div class="card-grid">
+        <article class="card">
+          <h3>Course Portfolio Site</h3>
+          <p>Multi-page semantic HTML5 skeleton styled with a split-hero layout and responsive CSS grid.</p>
+          <ul>
+            <li>Status: Phase 1 &amp; CSS layout ready</li>
+            <li>Validation: W3C HTML5</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Data Recovery &amp; Audit Scripts</h3>
+          <p>Four custom automation scripts built to repair, archive, sort, and scan flight data files.</p>
+          <ul>
+            <li>Impact: Recovered 200+ corrupted/missing files</li>
+            <li>Focus: Data integrity &amp; workflow speed</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Technical Orders &amp; Training</h3>
+          <p>Authored validated field procedures and trained teams on rapid software and hardware updates.</p>
+          <ul>
+            <li>Focus: Clear documentation &amp; repeatability</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="card full-card" style="margin-top: 1.5rem;">
+        <h3>Project Roadmap</h3>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Phase</th>
+              <th scope="col">Deliverable</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Phase 1</td>
+              <td>Semantic HTML5 pages &amp; GitHub commit</td>
+            </tr>
+            <tr>
+              <td>Phase 2</td>
+              <td>Responsive CSS layout, typography, and split hero</td>
+            </tr>
+            <tr>
+              <td>Phase 3+</td>
+              <td>Interactive JavaScript features and final polish</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
   </main>
 
   <footer>
-    <p>&copy; 2026 Jake Phoeurng. Source code managed on GitHub.</p>
+    <p><a href="contact.html">Request Project Details</a> &middot; &copy; 2026 Course Project</p>
   </footer>
 </body>
 </html>
