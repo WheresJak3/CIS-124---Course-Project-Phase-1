@@ -22,33 +22,108 @@
   <main>
     <section class="page-intro">
       <h2>Get in Touch</h2>
-      <p>Have a question about a project, coursework feedback, or a collaboration idea? Send a message below.</p>
+      <p>Have a question about a project, coursework feedback, or a collaboration idea? Send a message below. All fields are required.</p>
     </section>
 
     <section class="container">
       <div class="card form-card">
-        <form action="#" method="post">
+        <div id="form-errors" class="error-summary" role="alert" aria-live="polite" hidden></div>
+
+        <form id="contact-form" action="https://wp.zybooks.com/form-viewer.php" method="post" novalidate>
           <div class="form-group">
-            <label for="name">Name</label>
-            <input id="name" name="name" type="text" required>
+            <label for="full-name">Full Name</label>
+            <input
+              id="full-name"
+              name="full-name"
+              type="text"
+              minlength="5"
+              maxlength="50"
+              placeholder="Jane Doe"
+              required
+            >
+            <span class="field-error" id="full-name-error"></span>
           </div>
+
           <div class="form-group">
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" required>
+            <label for="email">Email Address</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              pattern="^[a-zA-Z0-9._%+\-]+@(students\.ccsnh\.edu|ccsnh\.edu|gmail\.com)$"
+              placeholder="name@students.ccsnh.edu"
+              required
+            >
+            <small class="field-hint">Allowed domains: students.ccsnh.edu, ccsnh.edu, gmail.com</small>
+            <span class="field-error" id="email-error"></span>
           </div>
+
+          <div class="form-group">
+            <label for="phone">Telephone Number</label>
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              pattern="^\(\d{3}\) \d{3}-\d{4}$"
+              placeholder="(603) 123-4567"
+              required
+            >
+            <small class="field-hint">Format: (###) ###-####</small>
+            <span class="field-error" id="phone-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="birthday">Birthday</label>
+            <input
+              id="birthday"
+              name="birthday"
+              type="date"
+              required
+            >
+            <span class="field-error" id="birthday-error"></span>
+          </div>
+
           <div class="form-group">
             <label for="topic">Topic</label>
-            <select id="topic" name="topic">
+            <select id="topic" name="topic" required>
               <option value="coursework">Coursework Feedback</option>
               <option value="collaboration">Collaboration</option>
               <option value="general">General Inquiry</option>
             </select>
+            <span class="field-error" id="topic-error"></span>
           </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              placeholder="Create a password"
+              required
+            >
+            <span class="field-error" id="password-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="confirm-password">Confirm Password</label>
+            <input
+              id="confirm-password"
+              name="confirm-password"
+              type="password"
+              placeholder="Re-enter password"
+              required
+            >
+            <span class="field-error" id="confirm-password-error"></span>
+          </div>
+
           <div class="form-group">
             <label for="message">Message</label>
             <textarea id="message" name="message" rows="5" required></textarea>
+            <span class="field-error" id="message-error"></span>
           </div>
-          <button type="submit" class="btn">Send Message</button>
+
+          <button type="submit" class="btn btn-submit">Send Message</button>
         </form>
       </div>
     </section>
@@ -57,5 +132,127 @@
   <footer>
     <p><a href="index.html">Back to Home</a> &middot; &copy; 2026 Jake Phoeurng Course Project</p>
   </footer>
+
+  <script>
+    (function () {
+      const form = document.getElementById("contact-form");
+      const errorSummary = document.getElementById("form-errors");
+
+      const fullName = document.getElementById("full-name");
+      const email = document.getElementById("email");
+      const phone = document.getElementById("phone");
+      const birthday = document.getElementById("birthday");
+      const topic = document.getElementById("topic");
+      const password = document.getElementById("password");
+      const confirmPassword = document.getElementById("confirm-password");
+      const message = document.getElementById("message");
+
+      const allowedDomains = ["students.ccsnh.edu", "ccsnh.edu", "gmail.com"];
+      const phonePattern = /^\(\d{3}\) \d{3}-\d{4}$/;
+
+      function setError(input, text) {
+        const el = document.getElementById(`${input.id}-error`);
+        if (text) {
+          input.classList.add("input-error");
+          input.setAttribute("aria-invalid", "true");
+          if (el) el.textContent = text;
+        } else {
+          input.classList.remove("input-error");
+          input.removeAttribute("aria-invalid");
+          if (el) el.textContent = "";
+        }
+      }
+
+      form.addEventListener("submit", function (event) {
+        const errors = [];
+
+        const nameVal = fullName.value.trim();
+        if (nameVal.length < 5 || nameVal.length > 50) {
+          const msg = "Full name must be between 5 and 50 characters long.";
+          setError(fullName, msg);
+          errors.push(msg);
+        } else {
+          setError(fullName, "");
+        }
+
+        const emailVal = email.value.trim().toLowerCase();
+        const parts = emailVal.split("@");
+        const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+        if (!validEmail || parts.length !== 2 || !allowedDomains.includes(parts[1])) {
+          const msg = "Email must use students.ccsnh.edu, ccsnh.edu, or gmail.com.";
+          setError(email, msg);
+          errors.push(msg);
+        } else {
+          setError(email, "");
+        }
+
+        const phoneVal = phone.value.trim();
+        if (!phonePattern.test(phoneVal)) {
+          const msg = "Telephone number must be in the format (###) ###-####.";
+          setError(phone, msg);
+          errors.push(msg);
+        } else {
+          setError(phone, "");
+        }
+
+        if (!birthday.value) {
+          const msg = "Birthday is required.";
+          setError(birthday, msg);
+          errors.push(msg);
+        } else {
+          setError(birthday, "");
+        }
+
+        if (!topic.value) {
+          const msg = "Please select a topic.";
+          setError(topic, msg);
+          errors.push(msg);
+        } else {
+          setError(topic, "");
+        }
+
+        if (!password.value) {
+          const msg = "Password is required.";
+          setError(password, msg);
+          errors.push(msg);
+        } else {
+          setError(password, "");
+        }
+
+        if (!confirmPassword.value) {
+          const msg = "Please confirm your password.";
+          setError(confirmPassword, msg);
+          errors.push(msg);
+        } else if (password.value !== confirmPassword.value) {
+          const msg = "Passwords must match.";
+          setError(confirmPassword, msg);
+          errors.push(msg);
+        } else {
+          setError(confirmPassword, "");
+        }
+
+        if (!message.value.trim()) {
+          const msg = "Message is required.";
+          setError(message, msg);
+          errors.push(msg);
+        } else {
+          setError(message, "");
+        }
+
+        if (errors.length > 0) {
+          event.preventDefault();
+          errorSummary.innerHTML =
+            "<strong>Please fix the following errors:</strong><ul>" +
+            errors.map((e) => `<li>${e}</li>`).join("") +
+            "</ul>";
+          errorSummary.hidden = false;
+          errorSummary.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        } else {
+          errorSummary.hidden = true;
+          errorSummary.innerHTML = "";
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
