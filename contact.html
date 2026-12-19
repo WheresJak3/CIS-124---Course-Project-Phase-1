@@ -1,57 +1,61 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact — Studio Portfolio</title>
+  <title>Contact | Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header>
-    <h1>Contact — Studio Portfolio</h1>
-    <nav aria-label="Primary navigation">
+    <h1>Contact | Portfolio</h1>
+    <nav aria-label="Primary">
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="resume.html">Resume</a></li>
         <li><a href="projects.html">Projects</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
       </ul>
     </nav>
   </header>
 
   <main>
-    <section>
-      <h2>Let&apos;s Make Something</h2>
-      <p>Reach out about creative collaborations, internships, or project feedback.</p>
-      <form action="#" method="post">
-        <p>
-          <label for="name">Your Name</label><br>
-          <input id="name" name="name" type="text" required>
-        </p>
-        <p>
-          <label for="email">Your Email</label><br>
-          <input id="email" name="email" type="email" required>
-        </p>
-        <p>
-          <label for="project-type">What are we building?</label><br>
-          <select id="project-type" name="project-type">
-            <option value="branding-web">Visual &amp; Web Concept</option>
-            <option value="internship">Internship / Junior Role</option>
-            <option value="collaboration">Creative Collaboration</option>
-          </select>
-        </p>
-        <p>
-          <label for="notes">Project Notes</label><br>
-          <textarea id="notes" name="notes" rows="5" cols="40" required></textarea>
-        </p>
-        <p>
-          <button type="submit">Send Message</button>
-        </p>
-      </form>
+    <section class="page-intro">
+      <h2>Get in Touch</h2>
+      <p>Have a question about a project, coursework feedback, or a collaboration idea? Send a message below.</p>
+    </section>
+
+    <section class="container">
+      <div class="card form-card">
+        <form action="#" method="post">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required>
+          </div>
+          <div class="form-group">
+            <label for="topic">Topic</label>
+            <select id="topic" name="topic">
+              <option value="coursework">Coursework Feedback</option>
+              <option value="collaboration">Collaboration</option>
+              <option value="general">General Inquiry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+          </div>
+          <button type="submit" class="btn">Send Message</button>
+        </form>
+      </div>
     </section>
   </main>
 
   <footer>
-    <p>&copy; 2026 Studio Portfolio. Open to new opportunities.</p>
+    <p><a href="index.html">Back to Home</a> &middot; &copy; 2026 Jake Phoeurng Course Project</p>
   </footer>
 </body>
 </html>
