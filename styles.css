@@ -101,15 +101,14 @@ nav a.active {
   justify-content: center;
   align-items: center;
 }
-  .portrait-img {
-  width: 200px;
-  height: 200px;
-  max-width: none;
-  flex-shrink: 0;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: center;
+ .portrait-img {
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  border-radius: 8px;
   display: block;
+  margin: 0 auto;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
 }
 
 /* Sub-page Header Banner */
