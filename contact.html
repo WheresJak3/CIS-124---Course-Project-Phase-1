@@ -1,35 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <title>Contact Me</title>
-  </head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Studio Portfolio</title>
+</head>
+<body>
+  <header>
+    <h1>Contact — Studio Portfolio</h1>
+    <nav aria-label="Primary navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
-  <body>
-    <header>
-      <h1>Contact Jake</h1>
-      <nav>
-        <a href="index.html">HOME</a>
-        <a href="projects.html"PROJECTS</a>
-      </nav>
-    </header>
-
-    <main>
-      <p>Welcome to my Domain... Enjoy your stay</p>
-
-      <form action="https://wp.zybooks.com/form-viewer.php" method="POST" id="contactForm">
-        <p>Full Name: <input type="text" name="fullName" id="fullName" required></p>
-        <p>Email: <input type="email" name="email" id="email" required></p>
-        <p>Phone: <input type="text" name="phone" id="phone" required></p>
-        <p>Birthdate: <input type="date" name="birthDate" id="birthDate" required></p>
-        <p><input type="submit" value="Submit"></p>
+  <main>
+    <section>
+      <h2>Let&apos;s Make Something</h2>
+      <p>Reach out about creative collaborations, internships, or project feedback.</p>
+      <form action="#" method="post">
+        <p>
+          <label for="name">Your Name</label><br>
+          <input id="name" name="name" type="text" required>
+        </p>
+        <p>
+          <label for="email">Your Email</label><br>
+          <input id="email" name="email" type="email" required>
+        </p>
+        <p>
+          <label for="project-type">What are we building?</label><br>
+          <select id="project-type" name="project-type">
+            <option value="branding-web">Visual &amp; Web Concept</option>
+            <option value="internship">Internship / Junior Role</option>
+            <option value="collaboration">Creative Collaboration</option>
+          </select>
+        </p>
+        <p>
+          <label for="notes">Project Notes</label><br>
+          <textarea id="notes" name="notes" rows="5" cols="40" required></textarea>
+        </p>
+        <p>
+          <button type="submit">Send Message</button>
+        </p>
       </form>
-    </main>
+    </section>
+  </main>
 
-    <footer>
-      <p>Copyright &copy; 2026 Jake Phoeurng</p>
-    </footer>
-
-    <script src=js/scripts.js></script>
-  </body>
+  <footer>
+    <p>&copy; 2026 Studio Portfolio. Open to new opportunities.</p>
+  </footer>
+</body>
 </html>
